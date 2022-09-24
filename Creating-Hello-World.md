@@ -64,7 +64,16 @@ We can see the entire SlInitSystem in more detail here: [**"Fig 8-4 Example of U
 Okay now let's wrap that up and start coding again!
 
 
+```c
+#include "sgl.h"
 
+int main(void)
+{
+    slInitSystem(TV_320x224, NULL, 1); // Initialize the system, set the video mode to 320x224, 60 FPS.
+    return 0;
+}
+
+```
 
 
 
