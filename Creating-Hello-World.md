@@ -59,13 +59,13 @@ slInitSystem takes in three arguments, the next of which is the texture address.
 #include "sgl.h"
 exterm Texture tex_sample[];
 ```
-This tex_sample can be used to initialize the graphics with a texture. For out use case we will ensure this is NULL, as we won't be using any texture. See: [**"List 7-5 sample_7_4: texture.c"**](https://github.com/U-K-L/Schoolbell-Sega-Saturn/blob/main/Documentation/SGL%20Developer%20Manual%20Tutorial.pdf)
+This tex_sample can be used to initialize the graphics with a texture. For our use case we will ensure this is NULL, as we won't be using any texture. See: [**"List 7-5 sample_7_4: texture.c"**](https://github.com/U-K-L/Schoolbell-Sega-Saturn/blob/main/Documentation/SGL%20Developer%20Manual%20Tutorial.pdf)
 
-The final argument is the Graphics processing unit specification. This essentially instructs how often the GPU updates. At a value of 1 it will update 60 times per second, 2 will be two drawing processes which is 30 times a second and so on. 
+The final argument is the Graphics processing unit specification. This essentially instructs how often the GPU updates. At a value of 1, it will update 60 times per second, 2 will be two drawing processes which is 30 times a second, and so on. 
 
 We can see the entire SlInitSystem in more detail here: [**"Fig 8-4 Example of Using the Function “slInitSystem"**](https://github.com/U-K-L/Schoolbell-Sega-Saturn/blob/main/Documentation/SGL%20Developer%20Manual%20Tutorial.pdf)
 
-Okay now let's wrap that up and start coding again!
+Okay now, let's wrap that up and start coding again!
 
 
 ```c
