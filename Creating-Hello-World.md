@@ -1,4 +1,4 @@
-This is a very short guide to making your first program in Sega Saturn.
+This is a very short guide to making your first program in Sega Saturn. Note: anything in bold quotations is a searchable term within the documentation folder.
 
 ```c
 #include "sgl.h"
@@ -24,3 +24,21 @@ int main(void)
 }
 ```
 We need to instruct the saturn to somehow clear the screen. [Fortunately, we can consult the manual for this!](https://github.com/U-K-L/Schoolbell-Sega-Saturn/blob/main/Documentation/SGL%20Developer%20Manual%20Reference.pdf) 
+
+In there we can find a command name slInitSystem. slInitSystem initializes the SGL system, SGL is the graphics library, which in simple terms means slInitSystem clears the screen and starts the rendering process. 
+
+slInitSystem takes in three arguments, one is the tv_mode. tv_mode is "**TV screen mode**" a 16 bit value (from 0-65,535). However, these values neatly align in an enum found.
+
+```c
+enum tvsz {
+	TV_320x224 , TV_320x240 , TV_320x256 , TV_dummy1 ,
+	TV_352x224 , TV_352x240 , TV_352x256 , TV_dummy2 ,
+	TV_640x224 , TV_640x240 , TV_640x256 , TV_dummy3 ,
+	TV_704x224 , TV_704x240 , TV_704x256 , TV_dummy4 ,
+
+	TV_320x448 , TV_320x480 , TV_320x512 , TV_dummy5 ,
+	TV_352x448 , TV_352x480 , TV_352x512 , TV_dummy6 ,
+	TV_640x448 , TV_640x480 , TV_640x512 , TV_dummy7 ,
+	TV_704x448 , TV_704x480 , TV_704x512 , TV_dummy8
+    } ;
+```
