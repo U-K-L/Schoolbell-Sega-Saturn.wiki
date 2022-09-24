@@ -9,4 +9,8 @@ Ensure the folder structure looks like this:
 
 Now go to Schoolbell-Sega-Saturn -> build -> and run compile.bat. It will ask if you want to run the game or not.
 
+
+***
+
+
 A good resource to follow is this project which this dev environment is based on: [SonicZtreme](https://github.com/Maxime-XL2/SONIC-Z-TREME)
