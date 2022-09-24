@@ -76,7 +76,8 @@ int main(void)
 }
 
 ```
-![BlackScreen](https://user-images.githubusercontent.com/21977538/192083924-ebfb4a6e-8344-4bc2-942f-885112a06ccf.PNG)
+![BlackScreen](https://user-images.githubusercontent.com/21977538/192084399-6ca6e3e7-16e3-4b33-901b-44e14c813bfa.PNG)
+
 
 We now have a black screen! Congratulations! Now let's try to print something to the screen.
 
