@@ -1,9 +1,11 @@
 These series of tutorials will go over some basic key points of creating games on sega saturn. There are some important notes about the format of these guides.
 
+* **"If you see something in bold quotations, this is a hint it exists in some manual.**
+
 ```c
 #include "sgl.h"
 ```
-This include gives us access to the entire SGL library sega has created. The reference for this library can be found here [Sega SGL Reference](https://antime.kapsi.fi/sega/docs.html)
+This include give us access to the entire SGL library sega has created.
 
 We need to tell the saturn where to start our program. By default C programs start with the main function. 
 
@@ -25,9 +27,9 @@ int main(void)
     return 0;
 }
 ```
-We need to instruct the Saturn to somehow clear the screen. [Fortunately, we can consult the manual for this!](https://antime.kapsi.fi/sega/docs.html) 
+We need to instruct the Saturn to somehow clear the screen.  
 
-In there we can find a command name slInitSystem. slInitSystem initializes the SGL system, SGL is the graphics library, which in simple terms means slInitSystem clears the screen and starts the rendering process. 
+We can find a command name slInitSystem. slInitSystem initializes the SGL system, SGL is the graphics library, which in simple terms means slInitSystem clears the screen and starts the rendering process. 
 
 slInitSystem takes in three arguments, one is the tv_mode. tv_mode is "**TV screen mode**" a 16 bit value (from 0-65,535). However, these values neatly align in an enum found.
 
@@ -46,8 +48,6 @@ enum tvsz {
 ```
 The Saturn has a number of processors, each with its own tasks. The VDP2 is responsible for handling TV Screen Modes. This enum takes that value and instructs the VDP2 on what screen mode to render at.
 
-![ScreenModes](https://user-images.githubusercontent.com/21977538/192082779-e790d391-6cc8-4e02-a0d8-53dcc92a3a6e.PNG)
-
 See: **TV Screen Mode** in VDP2 Users Manual for more info.
 
 slInitSystem takes in three arguments, the next of which is the texture address. The texture address is the relative address of VDP1 memory, another processor within the saturn. In order to use this we can do the following: 
@@ -55,7 +55,7 @@ slInitSystem takes in three arguments, the next of which is the texture address.
 #include "sgl.h"
 exterm Texture tex_sample[];
 ```
-This tex_sample can be used to initialize the graphics with a texture. For our use case we will ensure this is NULL, as we won't be using any texture. 
+This tex_sample can be used to initialize the graphics with a texture. For our use case, we will ensure this is NULL, as we won't be using any texture. 
 
 The final argument is the Graphics processing unit specification. This essentially instructs how often the GPU updates. At a value of 1, it will update 60 times per second, 2 will be two drawing processes which is 30 times a second, and so on. 
 
