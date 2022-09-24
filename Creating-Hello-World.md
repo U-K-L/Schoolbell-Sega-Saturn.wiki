@@ -48,4 +48,16 @@ enum tvsz {
 ```
 The Saturn has a number of processors, each with its own tasks. The [VDP2](https://github.com/U-K-L/Schoolbell-Sega-Saturn/blob/main/Documentation/VDP2%20Users%20Manual.pdf) is responsible for handling TV Screen Modes. This enum takes that value and instructs the VDP2 what screen mode to render at.
 
-![ScreenModes](https://user-images.githubusercontent.com/21977538/192082779-e790d391-6cc8-4e02-a0d8-53dcc92a3a6e.PNG)
+![ScreenModes](https://user-images.githubusercontent.com/21977538/192082779-e790d391-6cc8-4e02-a0d8-53dcc92a3a6e.PNG) See: **TV Screen Mode** in VDP2 Users Manual for more info.
+
+slInitSystem takes in three arguments, the next of which is the texture address. The texture address is the relative address of VDP1 memory, another processor within the saturn. In order to use this we can do the following: 
+```c
+#include "sgl.h"
+exterm Texture tex_sample[];
+```
+This tex_sample can be used to initialize the graphics with a texture. For out use case we will ensure this is NULL, as we won't be using any texture. See: [**"List 7-5 sample_7_4: texture.c"**](https://github.com/U-K-L/Schoolbell-Sega-Saturn/blob/main/Documentation/SGL%20Developer%20Manual%20Tutorial.pdf)
+
+
+
+
+
