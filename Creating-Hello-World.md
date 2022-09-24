@@ -46,3 +46,6 @@ enum tvsz {
 	TV_704x448 , TV_704x480 , TV_704x512 , TV_dummy8
     } ;
 ```
+The Saturn has a number of processors, each with its own tasks. The [VDP2](https://github.com/U-K-L/Schoolbell-Sega-Saturn/blob/main/Documentation/VDP2%20Users%20Manual.pdf) is responsible for handling TV Screen Modes. This enum takes that value and instructs the VDP2 what screen mode to render at.
+
+![ScreenModes](https://user-images.githubusercontent.com/21977538/192082779-e790d391-6cc8-4e02-a0d8-53dcc92a3a6e.PNG)
