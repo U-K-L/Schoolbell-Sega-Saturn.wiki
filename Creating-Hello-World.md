@@ -7,10 +7,10 @@ This include gives us access to the entire SGL library sega has created. The ref
 
 We need to tell the saturn where to start our program. By default C programs start with the main function. 
 
-`
+```c
 int main(void)
 {
     return 0;
 }
 
-`
+```
