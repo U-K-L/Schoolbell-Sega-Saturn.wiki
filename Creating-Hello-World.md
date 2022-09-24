@@ -1,6 +1,6 @@
 These series of tutorials will go over some basic key points of creating games on sega saturn. There are some important notes about the format of these guides.
 
-* **"If you see something in bold quotations, this is a hint it exists in some manual.**
+* **"If you see something in bold quotations, this is a hint it may exists in some manual."**
 
 ```c
 #include "sgl.h"
