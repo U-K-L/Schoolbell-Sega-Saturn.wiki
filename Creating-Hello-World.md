@@ -1,4 +1,8 @@
-This is a very short guide to making your first program in Sega Saturn. Note: anything in bold quotations is a searchable term within the documentation folder.
+These series of tutorials will go over some basic key points of creating games on sega saturn. There are some important notes about the format of these guides.
+
+* Anything in **"Bold Quotations is a searchable term in a relevant document location in the documentation folder."** Sometimes it can be hard to know what very long manual to read from, so that will help you quickly jump to a topic if you have more interests.
+
+* Occasionally I will take small screen shots of the game, or screen shots of the documents to explain more.
 
 ```c
 #include "sgl.h"
