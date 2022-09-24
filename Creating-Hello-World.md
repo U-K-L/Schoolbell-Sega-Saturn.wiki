@@ -23,4 +23,4 @@ int main(void)
     return 0;
 }
 ```
-We need to instruct the saturn to somehow clear the screen. [Fortunately, we can consult the manual for this!](https://github.com/U-K-L/Schoolbell-Sega-Saturn/blob/main/Documentation/SGL%20Developer%20Manual%20Tutorial.pdf) 
+We need to instruct the saturn to somehow clear the screen. [Fortunately, we can consult the manual for this!](https://github.com/U-K-L/Schoolbell-Sega-Saturn/blob/main/Documentation/SGL%20Developer%20Manual%20Reference.pdf) 
