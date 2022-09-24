@@ -1,13 +1,9 @@
 These series of tutorials will go over some basic key points of creating games on sega saturn. There are some important notes about the format of these guides.
 
-* Anything in **"Bold Quotations is a searchable term in a relevant document location in the documentation folder."** Sometimes it can be hard to know what very long manual to read from, so that will help you quickly jump to a topic if you have more interests.
-
-* Occasionally I will take small screen shots of the game, or screen shots of the documents to explain more.
-
 ```c
 #include "sgl.h"
 ```
-This include gives us access to the entire SGL library sega has created. The reference for this library can be found here [Sega SGL Reference](https://github.com/U-K-L/Schoolbell-Sega-Saturn/blob/main/Documentation/SGL%20Developer%20Manual%20Reference.pdf)
+This include gives us access to the entire SGL library sega has created. The reference for this library can be found here [Sega SGL Reference](https://antime.kapsi.fi/sega/docs.html)
 
 We need to tell the saturn where to start our program. By default C programs start with the main function. 
 
@@ -29,7 +25,7 @@ int main(void)
     return 0;
 }
 ```
-We need to instruct the Saturn to somehow clear the screen. [Fortunately, we can consult the manual for this!](https://github.com/U-K-L/Schoolbell-Sega-Saturn/blob/main/Documentation/SGL%20Developer%20Manual%20Reference.pdf) 
+We need to instruct the Saturn to somehow clear the screen. [Fortunately, we can consult the manual for this!](https://antime.kapsi.fi/sega/docs.html) 
 
 In there we can find a command name slInitSystem. slInitSystem initializes the SGL system, SGL is the graphics library, which in simple terms means slInitSystem clears the screen and starts the rendering process. 
 
@@ -48,7 +44,7 @@ enum tvsz {
 	TV_704x448 , TV_704x480 , TV_704x512 , TV_dummy8
     } ;
 ```
-The Saturn has a number of processors, each with its own tasks. The [VDP2](https://github.com/U-K-L/Schoolbell-Sega-Saturn/blob/main/Documentation/VDP2%20Users%20Manual.pdf) is responsible for handling TV Screen Modes. This enum takes that value and instructs the VDP2 what screen mode to render at.
+The Saturn has a number of processors, each with its own tasks. The VDP2 is responsible for handling TV Screen Modes. This enum takes that value and instructs the VDP2 on what screen mode to render at.
 
 ![ScreenModes](https://user-images.githubusercontent.com/21977538/192082779-e790d391-6cc8-4e02-a0d8-53dcc92a3a6e.PNG)
 
@@ -59,11 +55,9 @@ slInitSystem takes in three arguments, the next of which is the texture address.
 #include "sgl.h"
 exterm Texture tex_sample[];
 ```
-This tex_sample can be used to initialize the graphics with a texture. For our use case we will ensure this is NULL, as we won't be using any texture. See: [**"List 7-5 sample_7_4: texture.c"**](https://github.com/U-K-L/Schoolbell-Sega-Saturn/blob/main/Documentation/SGL%20Developer%20Manual%20Tutorial.pdf)
+This tex_sample can be used to initialize the graphics with a texture. For our use case we will ensure this is NULL, as we won't be using any texture. 
 
 The final argument is the Graphics processing unit specification. This essentially instructs how often the GPU updates. At a value of 1, it will update 60 times per second, 2 will be two drawing processes which is 30 times a second, and so on. 
-
-We can see the entire SlInitSystem in more detail here: [**"Fig 8-4 Example of Using the Function “slInitSystem"**](https://github.com/U-K-L/Schoolbell-Sega-Saturn/blob/main/Documentation/SGL%20Developer%20Manual%20Tutorial.pdf)
 
 Okay now, let's wrap that up and start coding again!
 
