@@ -18,7 +18,9 @@ int main(void)
     return 0;
 }
 ```
-This will return 0 which indicates success to the Saturn. Which will immediately end our program and stall at the bios screen. We don't want this now do we?
+This will return 0 which indicates success to the Saturn. Which will immediately end our program and stall at the bios screen.
+
+![SegaScreen](https://user-images.githubusercontent.com/21977538/192083897-e6795930-53e6-4c7d-ad1e-b241a665e83c.PNG)
 
 ```c
 #include "sgl.h"
@@ -27,7 +29,7 @@ int main(void)
     return 0;
 }
 ```
-We need to instruct the saturn to somehow clear the screen. [Fortunately, we can consult the manual for this!](https://github.com/U-K-L/Schoolbell-Sega-Saturn/blob/main/Documentation/SGL%20Developer%20Manual%20Reference.pdf) 
+We need to instruct the Saturn to somehow clear the screen. [Fortunately, we can consult the manual for this!](https://github.com/U-K-L/Schoolbell-Sega-Saturn/blob/main/Documentation/SGL%20Developer%20Manual%20Reference.pdf) 
 
 In there we can find a command name slInitSystem. slInitSystem initializes the SGL system, SGL is the graphics library, which in simple terms means slInitSystem clears the screen and starts the rendering process. 
 
@@ -74,6 +76,32 @@ int main(void)
 }
 
 ```
+![BlackScreen](https://user-images.githubusercontent.com/21977538/192083924-ebfb4a6e-8344-4bc2-942f-885112a06ccf.PNG)
+
+We now have a black screen! Congratulations! Now let's try to print something to the screen.
+
+We can use another function called **"slPrint"** this function takes in two arguments, the first being the string to print, the second being the location to print it at. The location can be done with the following command: SlLocate(x,y).
+
+Let's also add a game loop as well:
+
+```c
+#include "sgl.h"
+int main(void)
+{
+    slInitSystem(TV_320x224, NULL, 1); // Initialize the system, set the video mode to 320x224, 60 FPS.
+
+    //Game loop.
+    while(TRUE)
+    {
+        slPrint("Hello World!", slLocate(0,0));
+    }
+    return 0;
+}
+
+```
+
+![HelloWorldSegaSaturn](https://user-images.githubusercontent.com/21977538/192084323-fbc44499-9e28-4b1c-b06d-f1bc70e96aec.png)
+
 
 
 
